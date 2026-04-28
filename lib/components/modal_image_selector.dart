@@ -9,9 +9,6 @@ class ModalImageSelector extends StatelessWidget {
     return SafeArea(child:Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
               width: MediaQuery.of(context).size.width,
-              constraints: BoxConstraints(
-                maxWidth: MediaQuery.of(context).size.width,
-              ),
               decoration: const BoxDecoration(
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(12),

@@ -91,6 +91,10 @@ class ImagePickerWidget extends StatefulWidget {
       {ModalOptions? options, modalBottomSheetOptions}) async {
     return showModalBottomSheet<ImageSource?>(
       context: context,
+      useSafeArea: true,
+      constraints: BoxConstraints(
+        maxWidth: MediaQuery.of(context).size.width,
+      ),
       builder: (context) => ModalImageSelector(options),
     );
   }
