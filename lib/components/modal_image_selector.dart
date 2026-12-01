@@ -26,7 +26,7 @@ class ModalImageSelector extends StatelessWidget {
                           style: Theme.of(context).textTheme.titleSmall),
                   const SizedBox(height: 5),
                   FractionallySizedBox(
-                    widthFactor: 1.2 / 2,
+                    widthFactor: 1.2 / (modalOptions?.showCamera == true ? 2 : 1),
                     alignment: Alignment.centerLeft,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
