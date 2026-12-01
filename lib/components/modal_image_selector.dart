@@ -31,27 +31,28 @@ class ModalImageSelector extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: <Widget>[
-                        InkWell(
-                          onTap: () {
-                            Navigator.of(context).pop(ImageSource.camera);
-                          },
-                          child: Column(
-                            children: <Widget>[
-                              Icon(
-                                modalOptions?.cameraIcon ?? Icons.camera,
-                                size: modalOptions?.cameraSize ?? 40,
-                                color: modalOptions?.cameraColor ??
-                                    Theme.of(context).primaryColor,
-                              ),
-                              modalOptions?.cameraText ??
-                                  Text(
-                                    "camera",
-                                    style:
-                                        Theme.of(context).textTheme.labelSmall,
-                                  )
-                            ],
+                        if (modalOptions?.showCamera != null)
+                          InkWell(
+                            onTap: () {
+                              Navigator.of(context).pop(ImageSource.camera);
+                            },
+                            child: Column(
+                              children: <Widget>[
+                                Icon(
+                                  modalOptions?.cameraIcon ?? Icons.camera,
+                                  size: modalOptions?.cameraSize ?? 40,
+                                  color: modalOptions?.cameraColor ??
+                                      Theme.of(context).primaryColor,
+                                ),
+                                modalOptions?.cameraText ??
+                                    Text(
+                                      "camera",
+                                      style:
+                                          Theme.of(context).textTheme.labelSmall,
+                                    )
+                              ],
+                            ),
                           ),
-                        ),
                         InkWell(
                           onTap: () {
                             Navigator.of(context).pop(ImageSource.gallery);

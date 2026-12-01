@@ -2,6 +2,7 @@ part of image_picker_widget;
 
 class ModalOptions {
   final Widget? title;
+  final bool? showCamera;
   final Widget? cameraText;
   final Widget? galleryText;
   final IconData? cameraIcon;
@@ -13,8 +14,9 @@ class ModalOptions {
 
   ModalOptions({
     this.title, 
-    this.cameraText, 
-    this.galleryText, 
+    this.showCamera,
+    this.cameraText,
+    this.galleryText,
     this.cameraIcon,
     this.galleryIcon,
     this.cameraSize,
