@@ -25,55 +25,24 @@ class ModalImageSelector extends StatelessWidget {
                       Text("Select:",
                           style: Theme.of(context).textTheme.titleSmall),
                   const SizedBox(height: 5),
-                  FractionallySizedBox(
-                    widthFactor: (modalOptions?.showCamera == true ? 1.2 / 2 : 1),
-                    alignment: Alignment.centerLeft,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  InkWell(
+                    onTap: () {
+                      Navigator.of(context).pop(ImageSource.gallery);
+                    },
+                    child: Column(
                       children: <Widget>[
-                        InkWell(
-                          onTap: () {
-                            Navigator.of(context).pop(ImageSource.gallery);
-                          },
-                          child: Column(
-                            children: <Widget>[
-                              Icon(
-                                modalOptions?.galleryIcon ?? Icons.collections,
-                                size: modalOptions?.gallerySize ?? 40,
-                                color: modalOptions?.galleryColor ??
-                                    Theme.of(context).primaryColor,
-                              ),
-                              modalOptions?.galleryText ??
-                                  Text(
-                                    "gallery",
-                                    style:
-                                        Theme.of(context).textTheme.labelSmall,
-                                  )
-                            ],
-                          ),
+                        Icon(
+                          modalOptions?.galleryIcon ?? Icons.collections,
+                          size: modalOptions?.gallerySize ?? 40,
+                          color: modalOptions?.galleryColor ??
+                              Theme.of(context).primaryColor,
                         ),
-                        if (modalOptions?.showCamera == true)
-                          InkWell(
-                            onTap: () {
-                              Navigator.of(context).pop(ImageSource.camera);
-                            },
-                            child: Column(
-                              children: <Widget>[
-                                Icon(
-                                  modalOptions?.cameraIcon ?? Icons.camera,
-                                  size: modalOptions?.cameraSize ?? 40,
-                                  color: modalOptions?.cameraColor ??
-                                      Theme.of(context).primaryColor,
-                                ),
-                                modalOptions?.cameraText ??
-                                    Text(
-                                      "camera",
-                                      style:
-                                      Theme.of(context).textTheme.labelSmall,
-                                    )
-                              ],
-                            ),
-                          ),
+                        modalOptions?.galleryText ??
+                            Text(
+                              "gallery",
+                              style:
+                              Theme.of(context).textTheme.labelSmall,
+                            )
                       ],
                     ),
                   ),
