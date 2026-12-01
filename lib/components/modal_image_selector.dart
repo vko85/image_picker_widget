@@ -31,7 +31,7 @@ class ModalImageSelector extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: <Widget>[
-                        if (modalOptions?.showCamera != null)
+                        if (modalOptions?.showCamera == true)
                           InkWell(
                             onTap: () {
                               Navigator.of(context).pop(ImageSource.camera);
